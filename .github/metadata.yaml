@@ -1,0 +1,8 @@
+description: "Compositional layout containers (Stack, Grid, Flow) as functors mapping content to positioned geometry, parameterized by scalar type and coordinate space for Swift."
+topics:
+  - primitives
+  - layout
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: molecules
