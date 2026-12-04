@@ -6,7 +6,7 @@ import Testing
 struct `Alignment Tests` {
     @Test
     func `Alignment presets`() {
-        let topLeading: Alignment = .topLeading
+        let topLeading: Alignment = .top(.leading)
         #expect(topLeading.horizontal == .leading)
         #expect(topLeading.vertical == .top)
 
@@ -14,7 +14,7 @@ struct `Alignment Tests` {
         #expect(center.horizontal == .center)
         #expect(center.vertical == .center)
 
-        let bottomTrailing: Alignment = .bottomTrailing
+        let bottomTrailing: Alignment = .bottom(.trailing)
         #expect(bottomTrailing.horizontal == .trailing)
         #expect(bottomTrailing.vertical == .bottom)
     }

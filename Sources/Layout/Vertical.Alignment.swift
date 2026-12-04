@@ -2,16 +2,6 @@ public import Direction
 
 extension Vertical {
 
-    public enum Baseline: Sendable, Hashable, CaseIterable {
-
-        case first
-
-        case last
-    }
-}
-
-extension Vertical {
-
     public enum Alignment: Sendable, Hashable {
 
         case top
@@ -26,9 +16,11 @@ extension Vertical {
 
 extension Vertical.Alignment {
 
+    @available(*, deprecated, message: "rewrite: baseline(.first)")
     @inlinable
     public static var firstBaseline: Self { .baseline(.first) }
 
+    @available(*, deprecated, message: "rewrite: baseline(.last)")
     @inlinable
     public static var lastBaseline: Self { .baseline(.last) }
 }
@@ -41,6 +33,5 @@ extension Vertical.Alignment: CaseIterable {
 }
 
 #if !hasFeature(Embedded)
-    extension Vertical.Baseline: Codable {}
     extension Vertical.Alignment: Codable {}
 #endif

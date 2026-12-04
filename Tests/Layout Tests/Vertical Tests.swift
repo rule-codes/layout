@@ -17,14 +17,8 @@ struct `Vertical.Alignment Tests` {
         #expect(Vertical.Alignment.allCases.contains(.top))
         #expect(Vertical.Alignment.allCases.contains(.center))
         #expect(Vertical.Alignment.allCases.contains(.bottom))
-        #expect(Vertical.Alignment.allCases.contains(.firstBaseline))
-        #expect(Vertical.Alignment.allCases.contains(.lastBaseline))
-    }
-
-    @Test
-    func `Vertical.Alignment baseline convenience`() {
-        #expect(Vertical.Alignment.firstBaseline == .baseline(.first))
-        #expect(Vertical.Alignment.lastBaseline == .baseline(.last))
+        #expect(Vertical.Alignment.allCases.contains(.baseline(.first)))
+        #expect(Vertical.Alignment.allCases.contains(.baseline(.last)))
     }
 }
 

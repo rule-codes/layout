@@ -40,7 +40,7 @@ extension `Owner migration Tests` {
             let mapped = mapping.content { String($0) }
             #expect(mapped.content == "7")
             #expect(mapped.spacing.value == 3 && mapped.axis == .horizontal)
-            do {
+            do throws(ContentFailure) {
                 let _: L.Stack<String> = try mapping.content { _ throws(ContentFailure) in throw .stop }
                 Issue.record("Expected content failure")
             } catch {
@@ -53,7 +53,7 @@ extension `Owner migration Tests` {
             typealias L = Layout<Double, Canvas>
             let flow = L.Flow(spacing: .init(item: -2, line: 4), alignment: .trailing, line: .bottom, content: [1, 2])
             #expect(try JSONDecoder().decode(L.Flow<[Int]>.self, from: JSONEncoder().encode(flow)) == flow)
-            let grid = L.Grid(spacing: .init(row: 3, column: 5), alignment: .bottomLeading, content: "cell")
+            let grid = L.Grid(spacing: .init(row: 3, column: 5), alignment: .bottom(.leading), content: "cell")
             #expect(try JSONDecoder().decode(L.Grid<String>.self, from: JSONEncoder().encode(grid)) == grid)
             let lazy = L.Grid<String>.Lazy(columns: .fractions([1, 2, 1]), spacing: .init(row: 2, column: 4), content: "cells")
             #expect(try JSONDecoder().decode(L.Grid<String>.Lazy.self, from: JSONEncoder().encode(lazy)) == lazy)

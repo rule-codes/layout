@@ -8,16 +8,16 @@ struct `Corner Tests` {
     @Test(arguments: Corner.allCases)
     func presets(corner: Corner) {
 
-        if corner == .topLeading {
+        if corner == .top(.leading) {
             #expect(corner.horizontal == .leading)
             #expect(corner.vertical == .top)
-        } else if corner == .topTrailing {
+        } else if corner == .top(.trailing) {
             #expect(corner.horizontal == .trailing)
             #expect(corner.vertical == .top)
-        } else if corner == .bottomLeading {
+        } else if corner == .bottom(.leading) {
             #expect(corner.horizontal == .leading)
             #expect(corner.vertical == .bottom)
-        } else if corner == .bottomTrailing {
+        } else if corner == .bottom(.trailing) {
             #expect(corner.horizontal == .trailing)
             #expect(corner.vertical == .bottom)
         }
@@ -61,16 +61,16 @@ struct `Corner Tests` {
 
     @Test(arguments: Corner.allCases)
     func `horizontal Adjacent`(corner: Corner) {
-        let result = Corner.horizontalAdjacent(corner)
-        #expect(result == corner.horizontalAdjacent)
+        let result = Corner.adjacent(corner, along: .horizontal)
+        #expect(result == corner.adjacent(along: .horizontal))
         #expect(result.vertical == corner.vertical)
         #expect(result.horizontal != corner.horizontal)
     }
 
     @Test(arguments: Corner.allCases)
     func `vertical Adjacent`(corner: Corner) {
-        let result = Corner.verticalAdjacent(corner)
-        #expect(result == corner.verticalAdjacent)
+        let result = Corner.adjacent(corner, along: .vertical)
+        #expect(result == corner.adjacent(along: .vertical))
         #expect(result.horizontal == corner.horizontal)
         #expect(result.vertical != corner.vertical)
     }
