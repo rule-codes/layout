@@ -41,7 +41,7 @@ extension `Owner migration Tests` {
             #expect(mapped.content == "7")
             #expect(mapped.spacing.value == 3 && mapped.axis == .horizontal)
             do {
-                let _: L.Stack<String> = try mapping.content { (_) throws(ContentFailure) in throw .stop }
+                let _: L.Stack<String> = try mapping.content { _ throws(ContentFailure) in throw .stop }
                 Issue.record("Expected content failure")
             } catch {
                 let typed: ContentFailure = error
