@@ -1,7 +1,6 @@
 #if Boundary
     import Boundary
     import Layout
-    import Layout
     import Testing
 
     @Suite
