@@ -17,16 +17,13 @@ let package = Package(
             name: "Layout Standard Library Integration",
             targets: ["Layout Standard Library Integration"]
         ),
-        .library(
-            name: "Layout Apple Foundation Integration",
-            targets: ["Layout Apple Foundation Integration"]
-        ),
     ],
     traits: [
         .trait(name: "Boundary", description: "Boundary integration")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/boundary", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/axis",
             branch: "main"
@@ -45,19 +42,12 @@ let package = Package(
         ),
     ],
     targets: [
-        .testTarget(
-            name: "Layout Boundary Tests",
-            dependencies: [
-                .target(name: "Layout"),
-                .product(name: "Boundary", package: "boundary"),
-            ],
-            path: "Tests/Layout Boundary Tests"
-        ),
         .target(
             name: "Layout",
             dependencies: [
                 .product(name: "Boundary", package: "boundary"),
                 .product(name: "Axis", package: "axis"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Direction", package: "direction"),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "Tagged", package: "tagged"),
@@ -72,19 +62,14 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
             ]
         ),
-        .target(
-            name: "Layout Apple Foundation Integration",
-            dependencies: [
-                .target(name: "Layout"),
-                .target(name: "Layout Standard Library Integration"),
-            ]
-        ),
         .testTarget(
             name: "Layout Tests",
             dependencies: [
                 .target(name: "Layout"),
                 .target(name: "Layout Standard Library Integration"),
                 .product(name: "Axis", package: "axis"),
+                .product(name: "Boundary", package: "boundary"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Direction", package: "direction"),
                 .product(name: "Geometry", package: "geometry"),
                 .product(

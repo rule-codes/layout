@@ -1,3 +1,4 @@
+import Cardinal
 import Geometry
 import Tagged
 import Testing
@@ -87,7 +88,7 @@ struct `Layout.Grid.Lazy Tests` {
     @Test
     func `Lazy grid factory method`() {
         let grid = TestGrid<[String]>.Lazy.columns(
-            4,
+            4 as Cardinal,
             spacing: .init(row: 10, column: 10),
             content: ["a", "b", "c", "d"]
         )
@@ -102,7 +103,7 @@ struct `Layout.Grid.Lazy Tests` {
     @Test
     func `Lazy grid uniform factory`() {
         let grid = TestGrid<[String]>.Lazy.uniform(
-            columns: 3,
+            columns: 3 as Cardinal,
             spacing: 12.0,
             content: ["a", "b", "c"]
         )

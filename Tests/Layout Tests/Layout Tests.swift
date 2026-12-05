@@ -7,7 +7,7 @@ struct `Layout Tests` {
     @Test
     func `Layout is a namespace`() {
 
-        let _: Layout<Double, TestSpace>.Type = Layout<Double, TestSpace>.self
+        let _: Layout<Double, Plane>.Type = Layout<Double, Plane>.self
     }
 
     @Test

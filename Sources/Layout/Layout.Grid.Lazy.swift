@@ -1,3 +1,4 @@
+public import Cardinal
 public import Geometry
 
 extension Layout.Grid {
@@ -33,6 +34,16 @@ extension Layout.Grid.Lazy {
 
     @inlinable
     public static func columns(
+        _ count: Cardinal,
+        spacing: Layout<Scalar, Space>.Grid<Content>.Gaps,
+        content: Content
+    ) -> Self {
+        Self(columns: .count(Int(bitPattern: count)), spacing: spacing, content: content)
+    }
+
+    @available(*, deprecated, message: "rewrite: columns(Cardinal(UInt($0)), spacing: $1, content: $2)")
+    @inlinable
+    public static func columns(
         _ count: Int,
         spacing: Layout<Scalar, Space>.Grid<Content>.Gaps,
         content: Content
@@ -56,6 +67,16 @@ extension Layout.Grid.Lazy where Scalar: AdditiveArithmetic {
         )
     }
 
+    @inlinable
+    public static func uniform(
+        columns count: Cardinal,
+        spacing: Layout<Scalar, Space>.Spacing,
+        content: Content
+    ) -> Self {
+        Self(columns: .count(Int(bitPattern: count)), spacing: .uniform(spacing), content: content)
+    }
+
+    @available(*, deprecated, message: "rewrite: uniform(columns: Cardinal(UInt($0)), spacing: $1, content: $2)")
     @inlinable
     public static func uniform(
         columns count: Int,
