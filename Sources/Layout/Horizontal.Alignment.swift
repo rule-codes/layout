@@ -18,7 +18,7 @@ extension Direction::Direction.Horizontal.Alignment {
     /// direction: left to right, nothing for `leading`, half of what the run leaves of the measure for
     /// `center`, and all of it for `trailing`; right to left, `leading` and `trailing` change places.
     @inlinable
-    public func indent<Scalar: FloatingPoint>(of width: Scalar, in measure: Scalar, direction: Direction) -> Scalar {
+    public func indent<Scalar: FloatingPoint>(of width: Scalar, in measure: Scalar, direction: Layout.Direction) -> Scalar {
         switch (self, direction) {
         case (.leading, .leftToRight), (.trailing, .rightToLeft): 0
         case (.center, _): (measure - width) / 2

@@ -3,7 +3,9 @@ import Testing
 @testable import Layout
 
 @Suite
-struct `Direction Tests` {
+struct `Layout.Direction Tests` {
+    typealias Direction = Layout<Double, Never>.Direction
+
     @Test(arguments: Direction.allCases)
     func cases(direction: Direction) {
 

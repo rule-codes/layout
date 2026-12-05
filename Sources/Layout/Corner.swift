@@ -36,7 +36,7 @@ extension Direction::Direction.Horizontal.Alignment.Side {
 extension Direction::Direction.Horizontal {
 
     @inlinable
-    public init(_ side: Direction::Direction.Horizontal.Alignment.Side, direction: Direction) {
+    public init(_ side: Direction::Direction.Horizontal.Alignment.Side, direction: Layout.Direction) {
         switch (side, direction) {
         case (.leading, .leftToRight), (.trailing, .rightToLeft):
             self = .leftward
