@@ -1,6 +1,6 @@
 public import Direction
 
-extension Vertical {
+extension Direction::Direction.Vertical {
 
     public enum Baseline: Sendable, Hashable, CaseIterable {
 
@@ -10,7 +10,7 @@ extension Vertical {
     }
 }
 
-extension Vertical {
+extension Direction::Direction.Vertical {
 
     public enum Alignment: Sendable, Hashable {
 
@@ -20,11 +20,11 @@ extension Vertical {
 
         case bottom
 
-        case baseline(Vertical.Baseline)
+        case baseline(Direction::Direction.Vertical.Baseline)
     }
 }
 
-extension Vertical.Alignment {
+extension Direction::Direction.Vertical.Alignment {
 
     @inlinable
     public static var firstBaseline: Self { .baseline(.first) }
@@ -33,14 +33,14 @@ extension Vertical.Alignment {
     public static var lastBaseline: Self { .baseline(.last) }
 }
 
-extension Vertical.Alignment: CaseIterable {
+extension Direction::Direction.Vertical.Alignment: CaseIterable {
 
-    public static var allCases: [Vertical.Alignment] {
+    public static var allCases: [Direction::Direction.Vertical.Alignment] {
         [.top, .center, .bottom, .baseline(.first), .baseline(.last)]
     }
 }
 
 #if !hasFeature(Embedded)
-    extension Vertical.Baseline: Codable {}
-    extension Vertical.Alignment: Codable {}
+    extension Direction::Direction.Vertical.Baseline: Codable {}
+    extension Direction::Direction.Vertical.Alignment: Codable {}
 #endif

@@ -44,7 +44,7 @@ import Tagged
             let container = try decoder.container(keyedBy: LayoutFlowCodingKey.self)
             self.init(
                 spacing: try container.decode(Gaps.self, forKey: .spacing),
-                alignment: try container.decode(Horizontal.Alignment.self, forKey: .alignment),
+                alignment: try container.decode(Direction::Direction.Horizontal.Alignment.self, forKey: .alignment),
                 line: try container.decode(Line.self, forKey: .line),
                 content: try container.decode(Content.self, forKey: .content)
             )

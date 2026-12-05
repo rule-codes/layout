@@ -7,7 +7,7 @@ extension Layout {
 
         public var spacing: Gaps
 
-        public var alignment: Horizontal.Alignment
+        public var alignment: Direction::Direction.Horizontal.Alignment
 
         public var line: Line
 
@@ -16,7 +16,7 @@ extension Layout {
         @inlinable
         public init(
             spacing: consuming Gaps,
-            alignment: consuming Horizontal.Alignment,
+            alignment: consuming Direction::Direction.Horizontal.Alignment,
             line: consuming Line,
             content: consuming Content
         ) {
@@ -78,7 +78,7 @@ extension Layout.Flow where Scalar: AdditiveArithmetic {
     @inlinable
     public static func uniform(
         spacing: Layout.Spacing,
-        alignment: Horizontal.Alignment = .leading,
+        alignment: Direction::Direction.Horizontal.Alignment = .leading,
         content: Content
     ) -> Self {
         Self(

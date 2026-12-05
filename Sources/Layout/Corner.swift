@@ -2,21 +2,21 @@ public import Direction
 
 public struct Corner: Sendable, Hashable {
 
-    public var horizontal: Horizontal.Alignment.Side
+    public var horizontal: Direction::Direction.Horizontal.Alignment.Side
 
-    public var vertical: Vertical.Alignment.Side
+    public var vertical: Direction::Direction.Vertical.Alignment.Side
 
     @inlinable
-    public init(horizontal: Horizontal.Alignment.Side, vertical: Vertical.Alignment.Side) {
+    public init(horizontal: Direction::Direction.Horizontal.Alignment.Side, vertical: Direction::Direction.Vertical.Alignment.Side) {
         self.horizontal = horizontal
         self.vertical = vertical
     }
 }
 
-extension Horizontal.Alignment {
+extension Direction::Direction.Horizontal.Alignment {
 }
 
-extension Horizontal.Alignment.Side {
+extension Direction::Direction.Horizontal.Alignment.Side {
 
     @inlinable
     public static func opposite(_ side: Self) -> Self {
@@ -32,10 +32,10 @@ extension Horizontal.Alignment.Side {
     }
 }
 
-extension Horizontal {
+extension Direction::Direction.Horizontal {
 
     @inlinable
-    public init(_ side: Horizontal.Alignment.Side, direction: Direction) {
+    public init(_ side: Direction::Direction.Horizontal.Alignment.Side, direction: Direction) {
         switch (side, direction) {
         case (.leading, .leftToRight), (.trailing, .rightToLeft):
             self = .leftward
@@ -46,10 +46,10 @@ extension Horizontal {
     }
 }
 
-extension Vertical.Alignment {
+extension Direction::Direction.Vertical.Alignment {
 }
 
-extension Vertical.Alignment.Side {
+extension Direction::Direction.Vertical.Alignment.Side {
 
     @inlinable
     public static func opposite(_ side: Self) -> Self {
@@ -65,10 +65,10 @@ extension Vertical.Alignment.Side {
     }
 }
 
-extension Vertical {
+extension Direction::Direction.Vertical {
 
     @inlinable
-    public init(_ side: Vertical.Alignment.Side) {
+    public init(_ side: Direction::Direction.Vertical.Alignment.Side) {
         switch side {
         case .top: self = .upward
         case .bottom: self = .downward

@@ -13,12 +13,12 @@ enum `Owner migration Tests` {}
 extension `Owner migration Tests` {
     @Suite struct `Layout owner integration` {
         @Test func `writing direction resolves logical horizontal sides`() {
-            #expect(Horizontal(.leading, direction: .leftToRight) == .leftward)
-            #expect(Horizontal(.trailing, direction: .leftToRight) == .rightward)
-            #expect(Horizontal(.leading, direction: .rightToLeft) == .rightward)
-            #expect(Horizontal(.trailing, direction: .rightToLeft) == .leftward)
-            #expect(Vertical(.top) == .upward)
-            #expect(Vertical(.bottom) == .downward)
+            #expect(Direction::Direction.Horizontal(.leading, direction: .leftToRight) == .leftward)
+            #expect(Direction::Direction.Horizontal(.trailing, direction: .leftToRight) == .rightward)
+            #expect(Direction::Direction.Horizontal(.leading, direction: .rightToLeft) == .rightward)
+            #expect(Direction::Direction.Horizontal(.trailing, direction: .rightToLeft) == .leftward)
+            #expect(Direction::Direction.Vertical(.top) == .upward)
+            #expect(Direction::Direction.Vertical(.bottom) == .downward)
         }
 
         @Test func `line box distributes positive leading and clamps negative leading`() {

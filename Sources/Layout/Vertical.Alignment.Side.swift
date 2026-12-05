@@ -1,6 +1,6 @@
 public import Direction
 
-extension Vertical.Alignment {
+extension Direction::Direction.Vertical.Alignment {
     public enum Side: Sendable, Hashable, CaseIterable {
 
         case top
@@ -10,5 +10,5 @@ extension Vertical.Alignment {
 }
 
 #if !hasFeature(Embedded)
-    extension Vertical.Alignment.Side: Codable {}
+    extension Direction::Direction.Vertical.Alignment.Side: Codable {}
 #endif

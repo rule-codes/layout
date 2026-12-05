@@ -79,9 +79,9 @@ struct `Corner Tests` {
 extension `Corner Tests` {
     @Suite
     struct `Horizontal.Alignment.Side` {
-        @Test(arguments: Horizontal.Alignment.Side.allCases)
-        func opposite(side: Horizontal.Alignment.Side) {
-            let result = Horizontal.Alignment.Side.opposite(side)
+        @Test(arguments: Direction::Direction.Horizontal.Alignment.Side.allCases)
+        func opposite(side: Direction::Direction.Horizontal.Alignment.Side) {
+            let result = Direction::Direction.Horizontal.Alignment.Side.opposite(side)
             #expect(result == side.opposite)
             #expect(result.opposite == side)
         }
@@ -91,9 +91,9 @@ extension `Corner Tests` {
 extension `Corner Tests` {
     @Suite
     struct `Vertical.Alignment.Side` {
-        @Test(arguments: Vertical.Alignment.Side.allCases)
-        func opposite(side: Vertical.Alignment.Side) {
-            let result = Vertical.Alignment.Side.opposite(side)
+        @Test(arguments: Direction::Direction.Vertical.Alignment.Side.allCases)
+        func opposite(side: Direction::Direction.Vertical.Alignment.Side) {
+            let result = Direction::Direction.Vertical.Alignment.Side.opposite(side)
             #expect(result == side.opposite)
             #expect(result.opposite == side)
         }

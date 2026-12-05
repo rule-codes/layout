@@ -1,6 +1,6 @@
 public import Direction
 
-extension Horizontal {
+extension Direction::Direction.Horizontal {
 
     public enum Alignment: Sendable, Hashable, CaseIterable {
 
@@ -12,7 +12,7 @@ extension Horizontal {
     }
 }
 
-extension Horizontal.Alignment {
+extension Direction::Direction.Horizontal.Alignment {
 
     /// How far from the left of a measure a run of a width starts under this alignment, in a writing
     /// direction: left to right, nothing for `leading`, half of what the run leaves of the measure for
@@ -28,5 +28,5 @@ extension Horizontal.Alignment {
 }
 
 #if !hasFeature(Embedded)
-    extension Horizontal.Alignment: Codable {}
+    extension Direction::Direction.Horizontal.Alignment: Codable {}
 #endif

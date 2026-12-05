@@ -21,8 +21,8 @@ struct `Layout.Flow Tests` {
 
         #expect(flow.spacing.item == itemSpacing)
         #expect(flow.spacing.line == lineSpacing)
-        #expect(flow.alignment == Horizontal.Alignment.leading)
-        #expect(flow.line.alignment == Vertical.Alignment.top)
+        #expect(flow.alignment == Direction::Direction.Horizontal.Alignment.leading)
+        #expect(flow.line.alignment == Direction::Direction.Vertical.Alignment.top)
     }
 
     @Test
@@ -35,8 +35,8 @@ struct `Layout.Flow Tests` {
             content: ["a", "b", "c"]
         )
 
-        #expect(flow.alignment == Horizontal.Alignment.leading)
-        #expect(flow.line.alignment == Vertical.Alignment.top)
+        #expect(flow.alignment == Direction::Direction.Horizontal.Alignment.leading)
+        #expect(flow.line.alignment == Direction::Direction.Vertical.Alignment.top)
     }
 
     @Test
@@ -98,19 +98,19 @@ struct `Layout.Flow.Line Tests` {
     @Test
     func `Flow.Line top`() {
         let line: TestLayout.Flow<[String]>.Line = .top
-        #expect(line.alignment == Vertical.Alignment.top)
+        #expect(line.alignment == Direction::Direction.Vertical.Alignment.top)
     }
 
     @Test
     func `Flow.Line center`() {
         let line: TestLayout.Flow<[String]>.Line = .center
-        #expect(line.alignment == Vertical.Alignment.center)
+        #expect(line.alignment == Direction::Direction.Vertical.Alignment.center)
     }
 
     @Test
     func `Flow.Line bottom`() {
         let line: TestLayout.Flow<[String]>.Line = .bottom
-        #expect(line.alignment == Vertical.Alignment.bottom)
+        #expect(line.alignment == Direction::Direction.Vertical.Alignment.bottom)
     }
 }
 

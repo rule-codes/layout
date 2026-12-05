@@ -6,7 +6,7 @@
 
         @inlinable
         public init(_ corner: Layout::Corner, direction: Layout::Direction) {
-            switch (Horizontal(corner.horizontal, direction: direction), Vertical(corner.vertical)) {
+            switch (Direction::Direction.Horizontal(corner.horizontal, direction: direction), Direction::Direction.Vertical(corner.vertical)) {
             case (.rightward, .upward): self = .topRight
             case (.leftward, .upward): self = .topLeft
             case (.rightward, .downward): self = .bottomRight

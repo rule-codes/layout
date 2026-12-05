@@ -4,10 +4,10 @@ import Geometry
 extension Layout.Flow {
     public struct Line: Sendable, Hashable {
 
-        public var alignment: Vertical.Alignment
+        public var alignment: Direction::Direction.Vertical.Alignment
 
         @inlinable
-        public init(alignment: Vertical.Alignment) {
+        public init(alignment: Direction::Direction.Vertical.Alignment) {
             self.alignment = alignment
         }
     }

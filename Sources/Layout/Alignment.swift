@@ -2,12 +2,12 @@ public import Direction
 
 public struct Alignment: Sendable, Hashable {
 
-    public var horizontal: Horizontal.Alignment
+    public var horizontal: Direction::Direction.Horizontal.Alignment
 
-    public var vertical: Vertical.Alignment
+    public var vertical: Direction::Direction.Vertical.Alignment
 
     @inlinable
-    public init(horizontal: Horizontal.Alignment, vertical: Vertical.Alignment) {
+    public init(horizontal: Direction::Direction.Horizontal.Alignment, vertical: Direction::Direction.Vertical.Alignment) {
         self.horizontal = horizontal
         self.vertical = vertical
     }

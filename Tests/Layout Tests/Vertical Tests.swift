@@ -5,41 +5,41 @@ import Testing
 
 @Suite
 struct `Vertical.Alignment Tests` {
-    @Test(arguments: Vertical.Alignment.allCases)
-    func cases(alignment: Vertical.Alignment) {
+    @Test(arguments: Direction::Direction.Vertical.Alignment.allCases)
+    func cases(alignment: Direction::Direction.Vertical.Alignment) {
 
-        #expect(Vertical.Alignment.allCases.contains(alignment))
+        #expect(Direction::Direction.Vertical.Alignment.allCases.contains(alignment))
     }
 
     @Test
     func `Vertical.Alignment CaseIterable`() {
-        #expect(Vertical.Alignment.allCases.count == 5)
-        #expect(Vertical.Alignment.allCases.contains(.top))
-        #expect(Vertical.Alignment.allCases.contains(.center))
-        #expect(Vertical.Alignment.allCases.contains(.bottom))
-        #expect(Vertical.Alignment.allCases.contains(.firstBaseline))
-        #expect(Vertical.Alignment.allCases.contains(.lastBaseline))
+        #expect(Direction::Direction.Vertical.Alignment.allCases.count == 5)
+        #expect(Direction::Direction.Vertical.Alignment.allCases.contains(.top))
+        #expect(Direction::Direction.Vertical.Alignment.allCases.contains(.center))
+        #expect(Direction::Direction.Vertical.Alignment.allCases.contains(.bottom))
+        #expect(Direction::Direction.Vertical.Alignment.allCases.contains(.firstBaseline))
+        #expect(Direction::Direction.Vertical.Alignment.allCases.contains(.lastBaseline))
     }
 
     @Test
     func `Vertical.Alignment baseline convenience`() {
-        #expect(Vertical.Alignment.firstBaseline == .baseline(.first))
-        #expect(Vertical.Alignment.lastBaseline == .baseline(.last))
+        #expect(Direction::Direction.Vertical.Alignment.firstBaseline == .baseline(.first))
+        #expect(Direction::Direction.Vertical.Alignment.lastBaseline == .baseline(.last))
     }
 }
 
 @Suite
 struct `Vertical.Baseline Tests` {
-    @Test(arguments: Vertical.Baseline.allCases)
-    func cases(baseline: Vertical.Baseline) {
+    @Test(arguments: Direction::Direction.Vertical.Baseline.allCases)
+    func cases(baseline: Direction::Direction.Vertical.Baseline) {
 
-        #expect(Vertical.Baseline.allCases.contains(baseline))
+        #expect(Direction::Direction.Vertical.Baseline.allCases.contains(baseline))
     }
 
     @Test
     func `Vertical.Baseline CaseIterable`() {
-        #expect(Vertical.Baseline.allCases.count == 2)
-        #expect(Vertical.Baseline.allCases.contains(.first))
-        #expect(Vertical.Baseline.allCases.contains(.last))
+        #expect(Direction::Direction.Vertical.Baseline.allCases.count == 2)
+        #expect(Direction::Direction.Vertical.Baseline.allCases.contains(.first))
+        #expect(Direction::Direction.Vertical.Baseline.allCases.contains(.last))
     }
 }
