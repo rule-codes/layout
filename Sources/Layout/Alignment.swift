@@ -28,13 +28,11 @@ extension Alignment {
 
 extension Alignment {
 
-    /// The alignment at the top, placed horizontally by `horizontal`: `.top(.center)` is `.top`.
     @inlinable
     public static func top(_ horizontal: Direction::Direction.Horizontal.Alignment) -> Self {
         Self(horizontal: horizontal, vertical: .top)
     }
 
-    /// The alignment at the bottom, placed horizontally by `horizontal`: `.bottom(.center)` is `.bottom`.
     @inlinable
     public static func bottom(_ horizontal: Direction::Direction.Horizontal.Alignment) -> Self {
         Self(horizontal: horizontal, vertical: .bottom)

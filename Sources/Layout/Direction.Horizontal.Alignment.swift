@@ -14,9 +14,6 @@ extension Direction::Direction.Horizontal {
 
 extension Direction::Direction.Horizontal.Alignment {
 
-    /// How far from the left of a measure a run of a width starts under this alignment, in a writing
-    /// direction: left to right, nothing for `leading`, half of what the run leaves of the measure for
-    /// `center`, and all of it for `trailing`; right to left, `leading` and `trailing` change places.
     @inlinable
     public func indent<Scalar: FloatingPoint>(of width: Scalar, in measure: Scalar, direction: Layout.Direction) -> Scalar {
         switch (self, direction) {

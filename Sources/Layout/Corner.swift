@@ -79,13 +79,11 @@ extension Direction::Direction.Vertical {
 
 extension Corner {
 
-    /// The top corner on the `horizontal` side.
     @inlinable
     public static func top(_ horizontal: Direction::Direction.Horizontal.Alignment.Side) -> Corner {
         Corner(horizontal: horizontal, vertical: .top)
     }
 
-    /// The bottom corner on the `horizontal` side.
     @inlinable
     public static func bottom(_ horizontal: Direction::Direction.Horizontal.Alignment.Side) -> Corner {
         Corner(horizontal: horizontal, vertical: .bottom)
@@ -169,8 +167,6 @@ extension Corner {
 
 extension Corner {
 
-    /// The corner next to `corner` along `axis`: along `.horizontal` the other horizontal side, along
-    /// `.vertical` the other vertical side.
     @inlinable
     public static func adjacent(_ corner: Corner, along axis: Axis<2>) -> Corner {
         axis == .horizontal
@@ -178,7 +174,6 @@ extension Corner {
             : Corner(horizontal: corner.horizontal, vertical: .opposite(corner.vertical))
     }
 
-    /// The corner next to this one along `axis`.
     @inlinable
     public func adjacent(along axis: Axis<2>) -> Corner {
         Self.adjacent(self, along: axis)
