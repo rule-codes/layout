@@ -20,7 +20,7 @@ import Tagged
             self.init(
                 axis: try container.decode(Axis<2>.self, forKey: .axis),
                 spacing: try container.decode(Layout<Scalar, Space>.Spacing.self, forKey: .spacing),
-                alignment: try container.decode(Cross.Alignment.self, forKey: .alignment),
+                alignment: try container.decode(Layout.Cross.Alignment.self, forKey: .alignment),
                 content: try container.decode(Content.self, forKey: .content)
             )
         }

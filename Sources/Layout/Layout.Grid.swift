@@ -57,7 +57,7 @@ extension Layout.Grid where Scalar: AdditiveArithmetic {
     @inlinable
     public static func uniform(
         spacing: Layout.Spacing,
-        alignment: Alignment = .center,
+        alignment: Layout.Alignment = .center,
         content: Content
     ) -> Self {
         Self(

@@ -1,4 +1,4 @@
-extension Cross {
+extension __LayoutCross {
     public enum Alignment: Sendable, Hashable, CaseIterable {
 
         case leading
@@ -12,5 +12,5 @@ extension Cross {
 }
 
 #if !hasFeature(Embedded)
-    extension Cross.Alignment: Codable {}
+    extension __LayoutCross.Alignment: Codable {}
 #endif

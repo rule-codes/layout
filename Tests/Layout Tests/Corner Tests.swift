@@ -5,8 +5,8 @@ import Testing
 
 @Suite
 struct `Corner Tests` {
-    @Test(arguments: Corner.allCases)
-    func presets(corner: Corner) {
+    @Test(arguments: TestLayout.Corner.allCases)
+    func presets(corner: TestLayout.Corner) {
 
         if corner == .top(.leading) {
             #expect(corner.horizontal == .leading)
@@ -23,53 +23,53 @@ struct `Corner Tests` {
         }
     }
 
-    @Test(arguments: Corner.allCases)
-    func opposite(corner: Corner) {
-        let result = Corner.opposite(corner)
+    @Test(arguments: TestLayout.Corner.allCases)
+    func opposite(corner: TestLayout.Corner) {
+        let result = TestLayout.Corner.opposite(corner)
         #expect(result == corner.opposite)
         #expect(result == !corner)
         #expect(result.opposite == corner)
     }
 
-    @Test(arguments: Corner.allCases)
-    func `is Top`(corner: Corner) {
-        let result = Corner.isTop(corner)
+    @Test(arguments: TestLayout.Corner.allCases)
+    func `is Top`(corner: TestLayout.Corner) {
+        let result = TestLayout.Corner.isTop(corner)
         #expect(result == corner.isTop)
         #expect(result == (corner.vertical == .top))
     }
 
-    @Test(arguments: Corner.allCases)
-    func `is Bottom`(corner: Corner) {
-        let result = Corner.isBottom(corner)
+    @Test(arguments: TestLayout.Corner.allCases)
+    func `is Bottom`(corner: TestLayout.Corner) {
+        let result = TestLayout.Corner.isBottom(corner)
         #expect(result == corner.isBottom)
         #expect(result == (corner.vertical == .bottom))
     }
 
-    @Test(arguments: Corner.allCases)
-    func `is Leading`(corner: Corner) {
-        let result = Corner.isLeading(corner)
+    @Test(arguments: TestLayout.Corner.allCases)
+    func `is Leading`(corner: TestLayout.Corner) {
+        let result = TestLayout.Corner.isLeading(corner)
         #expect(result == corner.isLeading)
         #expect(result == (corner.horizontal == .leading))
     }
 
-    @Test(arguments: Corner.allCases)
-    func `is Trailing`(corner: Corner) {
-        let result = Corner.isTrailing(corner)
+    @Test(arguments: TestLayout.Corner.allCases)
+    func `is Trailing`(corner: TestLayout.Corner) {
+        let result = TestLayout.Corner.isTrailing(corner)
         #expect(result == corner.isTrailing)
         #expect(result == (corner.horizontal == .trailing))
     }
 
-    @Test(arguments: Corner.allCases)
-    func `horizontal Adjacent`(corner: Corner) {
-        let result = Corner.adjacent(corner, along: .horizontal)
+    @Test(arguments: TestLayout.Corner.allCases)
+    func `horizontal Adjacent`(corner: TestLayout.Corner) {
+        let result = TestLayout.Corner.adjacent(corner, along: .horizontal)
         #expect(result == corner.adjacent(along: .horizontal))
         #expect(result.vertical == corner.vertical)
         #expect(result.horizontal != corner.horizontal)
     }
 
-    @Test(arguments: Corner.allCases)
-    func `vertical Adjacent`(corner: Corner) {
-        let result = Corner.adjacent(corner, along: .vertical)
+    @Test(arguments: TestLayout.Corner.allCases)
+    func `vertical Adjacent`(corner: TestLayout.Corner) {
+        let result = TestLayout.Corner.adjacent(corner, along: .vertical)
         #expect(result == corner.adjacent(along: .vertical))
         #expect(result.horizontal == corner.horizontal)
         #expect(result.vertical != corner.vertical)

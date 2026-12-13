@@ -46,7 +46,7 @@ import Tagged
                     Layout<Scalar, Space>.Grid<Content>.Gaps.self,
                     forKey: .spacing
                 ),
-                alignment: try container.decode(Alignment.self, forKey: .alignment),
+                alignment: try container.decode(Layout.Alignment.self, forKey: .alignment),
                 content: try container.decode(Content.self, forKey: .content)
             )
         }

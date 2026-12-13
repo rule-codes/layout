@@ -39,7 +39,7 @@ extension Layout.Stack {
     @inlinable
     public static func vertical(
         spacing: Layout.Spacing,
-        alignment: Cross.Alignment = .center,
+        alignment: Layout.Cross.Alignment = .center,
         content: Content
     ) -> Self {
         Self(axis: .secondary, spacing: spacing, alignment: alignment, content: content)
@@ -48,7 +48,7 @@ extension Layout.Stack {
     @inlinable
     public static func horizontal(
         spacing: Layout.Spacing,
-        alignment: Cross.Alignment = .center,
+        alignment: Layout.Cross.Alignment = .center,
         content: Content
     ) -> Self {
         Self(axis: .primary, spacing: spacing, alignment: alignment, content: content)

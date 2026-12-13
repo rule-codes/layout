@@ -16,58 +16,59 @@
         static let flow: Plain.Flow<Int> = .uniform(spacing: spacing, content: 1)
         static let grid: Plain.Grid<Int> = .uniform(spacing: spacing, content: 1)
         static let lazy: Plain.Grid<Int>.Lazy = .uniform(columns: Cardinal(3), spacing: spacing, content: 1)
-        static let encoded = (
-            stack: try! JSONEncoder().encode(stack),
-            flow: try! JSONEncoder().encode(flow),
-            flowGaps: try! JSONEncoder().encode(flow.spacing),
-            grid: try! JSONEncoder().encode(grid),
-            gridGaps: try! JSONEncoder().encode(grid.spacing),
-            lazy: try! JSONEncoder().encode(lazy)
-        )
 
         @Test
         func `encoding`() {
             let encoder = JSONEncoder()
             Self.record("Layout.Stack.encode(to:)", expected: 26) {
-                Benchmark.consume(try? encoder.encode(Self.stack))
+                do { Benchmark.consume(try encoder.encode(Self.stack)) } catch {}
             }
             Self.record("Layout.Flow.encode(to:)", expected: 39) {
-                Benchmark.consume(try? encoder.encode(Self.flow))
+                do { Benchmark.consume(try encoder.encode(Self.flow)) } catch {}
             }
             Self.record("Layout.Flow.Gaps.encode(to:)", expected: 10) {
-                Benchmark.consume(try? encoder.encode(Self.flow.spacing))
+                do { Benchmark.consume(try encoder.encode(Self.flow.spacing)) } catch {}
             }
             Self.record("Layout.Grid.encode(to:)", expected: 39) {
-                Benchmark.consume(try? encoder.encode(Self.grid))
+                do { Benchmark.consume(try encoder.encode(Self.grid)) } catch {}
             }
             Self.record("Layout.Grid.Gaps.encode(to:)", expected: 10) {
-                Benchmark.consume(try? encoder.encode(Self.grid.spacing))
+                do { Benchmark.consume(try encoder.encode(Self.grid.spacing)) } catch {}
             }
             Self.record("Layout.Grid.Lazy.encode(to:)", expected: 26) {
-                Benchmark.consume(try? encoder.encode(Self.lazy))
+                do { Benchmark.consume(try encoder.encode(Self.lazy)) } catch {}
             }
         }
 
         @Test
-        func `decoding`() {
+        func `decoding`() throws {
+            let encoder = JSONEncoder()
+            let encoded = (
+                stack: try encoder.encode(Self.stack),
+                flow: try encoder.encode(Self.flow),
+                flowGaps: try encoder.encode(Self.flow.spacing),
+                grid: try encoder.encode(Self.grid),
+                gridGaps: try encoder.encode(Self.grid.spacing),
+                lazy: try encoder.encode(Self.lazy)
+            )
             let decoder = JSONDecoder()
             Self.record("Layout.Stack.init(from:)", expected: 29) {
-                Benchmark.consume(try? decoder.decode(Plain.Stack<Int>.self, from: Self.encoded.stack))
+                do { Benchmark.consume(try decoder.decode(Plain.Stack<Int>.self, from: encoded.stack)) } catch {}
             }
             Self.record("Layout.Flow.init(from:)", expected: 42) {
-                Benchmark.consume(try? decoder.decode(Plain.Flow<Int>.self, from: Self.encoded.flow))
+                do { Benchmark.consume(try decoder.decode(Plain.Flow<Int>.self, from: encoded.flow)) } catch {}
             }
             Self.record("Layout.Flow.Gaps.init(from:)", expected: 14) {
-                Benchmark.consume(try? decoder.decode(Plain.Flow<Int>.Gaps.self, from: Self.encoded.flowGaps))
+                do { Benchmark.consume(try decoder.decode(Plain.Flow<Int>.Gaps.self, from: encoded.flowGaps)) } catch {}
             }
             Self.record("Layout.Grid.init(from:)", expected: 42) {
-                Benchmark.consume(try? decoder.decode(Plain.Grid<Int>.self, from: Self.encoded.grid))
+                do { Benchmark.consume(try decoder.decode(Plain.Grid<Int>.self, from: encoded.grid)) } catch {}
             }
             Self.record("Layout.Grid.Gaps.init(from:)", expected: 14) {
-                Benchmark.consume(try? decoder.decode(Plain.Grid<Int>.Gaps.self, from: Self.encoded.gridGaps))
+                do { Benchmark.consume(try decoder.decode(Plain.Grid<Int>.Gaps.self, from: encoded.gridGaps)) } catch {}
             }
             Self.record("Layout.Grid.Lazy.init(from:)", expected: 30) {
-                Benchmark.consume(try? decoder.decode(Plain.Grid<Int>.Lazy.self, from: Self.encoded.lazy))
+                do { Benchmark.consume(try decoder.decode(Plain.Grid<Int>.Lazy.self, from: encoded.lazy)) } catch {}
             }
         }
     }

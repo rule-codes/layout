@@ -14,17 +14,6 @@ extension Direction::Direction.Vertical {
     }
 }
 
-extension Direction::Direction.Vertical.Alignment {
-
-    @available(*, deprecated, message: "rewrite: baseline(.first)")
-    @inlinable
-    public static var firstBaseline: Self { .baseline(.first) }
-
-    @available(*, deprecated, message: "rewrite: baseline(.last)")
-    @inlinable
-    public static var lastBaseline: Self { .baseline(.last) }
-}
-
 extension Direction::Direction.Vertical.Alignment: CaseIterable {
 
     public static var allCases: [Direction::Direction.Vertical.Alignment] {

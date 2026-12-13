@@ -19,14 +19,14 @@
         static let flow: Plain.Flow<Int> = .uniform(spacing: spacing, content: 1)
         static let grid: Plain.Grid<Int> = .uniform(spacing: spacing, content: 1)
         static let lazy: Plain.Grid<Int>.Lazy = .uniform(columns: Cardinal(3), spacing: spacing, content: 1)
-        static let corner = Corner.top(.leading)
+        static let corner = Plain.Corner.top(.leading)
 
         @Test
         func `corners and directions`() {
-            Self.record("Corner.adjacent(_:along:)", expected: 0) {
-                Benchmark.consume(Corner.adjacent(Self.corner, along: .horizontal))
+            Self.record("Layout.Corner.adjacent(_:along:)", expected: 0) {
+                Benchmark.consume(Plain.Corner.adjacent(Self.corner, along: .horizontal))
             }
-            Self.record("Corner.adjacent(along:)", expected: 0) {
+            Self.record("Layout.Corner.adjacent(along:)", expected: 0) {
                 Benchmark.consume(Self.corner.adjacent(along: .vertical))
             }
             Self.record("Boundary.Corner.init(_:direction:)", expected: 0) {

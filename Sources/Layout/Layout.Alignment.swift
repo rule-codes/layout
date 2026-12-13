@@ -1,6 +1,11 @@
 public import Direction
 
-public struct Alignment: Sendable, Hashable {
+extension Layout where Scalar: ~Copyable {
+
+    public typealias Alignment = __LayoutAlignment
+}
+
+public struct __LayoutAlignment: Sendable, Hashable {
 
     public var horizontal: Direction::Direction.Horizontal.Alignment
 
@@ -13,7 +18,7 @@ public struct Alignment: Sendable, Hashable {
     }
 }
 
-extension Alignment {
+extension __LayoutAlignment {
 
     public static let top = Self(horizontal: .center, vertical: .top)
 
@@ -26,7 +31,7 @@ extension Alignment {
     public static let bottom = Self(horizontal: .center, vertical: .bottom)
 }
 
-extension Alignment {
+extension __LayoutAlignment {
 
     @inlinable
     public static func top(_ horizontal: Direction::Direction.Horizontal.Alignment) -> Self {
@@ -39,21 +44,6 @@ extension Alignment {
     }
 }
 
-extension Alignment {
-
-    @available(*, deprecated, message: "rewrite: top(.leading)")
-    public static let topLeading = Self(horizontal: .leading, vertical: .top)
-
-    @available(*, deprecated, message: "rewrite: top(.trailing)")
-    public static let topTrailing = Self(horizontal: .trailing, vertical: .top)
-
-    @available(*, deprecated, message: "rewrite: bottom(.leading)")
-    public static let bottomLeading = Self(horizontal: .leading, vertical: .bottom)
-
-    @available(*, deprecated, message: "rewrite: bottom(.trailing)")
-    public static let bottomTrailing = Self(horizontal: .trailing, vertical: .bottom)
-}
-
 #if !hasFeature(Embedded)
-    extension Alignment: Codable {}
+    extension __LayoutAlignment: Codable {}
 #endif
