@@ -36,3 +36,5 @@ extension Layout.Line.Box where Scalar: FloatingPoint {
         self.descent = leading + descender
     }
 }
+
+extension Layout.Line.Box: Swift.Hashable where Scalar: Swift.Hashable, Space: Swift.Hashable {}

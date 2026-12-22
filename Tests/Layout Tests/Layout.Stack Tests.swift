@@ -1,4 +1,5 @@
 import Axis
+import Foundation
 import Layout_Standard_Library_Integration
 import Tagged
 import Testing
@@ -100,4 +101,17 @@ struct `Layout.Stack Tests` {
         }
     }
 
+}
+
+extension `Layout.Stack Tests` {
+    @Suite(.timeLimit(.minutes(1)))
+    struct `Coding` {
+        @Test
+        func `A stack read back from its encoding is the stack`() throws {
+            let stack: TestLayout.Stack<[Int]> = .horizontal(spacing: 8.0, alignment: .center, content: [1, 2, 3])
+            let read = try JSONDecoder().decode(TestLayout.Stack<[Int]>.self, from: JSONEncoder().encode(stack))
+            #expect(read.axis == stack.axis && read.spacing == stack.spacing)
+            #expect(read.alignment == stack.alignment && read.content == stack.content)
+        }
+    }
 }
