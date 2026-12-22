@@ -1,16 +1,64 @@
 # layout
 
-Use this package to describe how content is arranged, as plain values that a renderer later measures and places: a one-axis run (`Layout.Stack`), wrapping lines (`Layout.Flow`), rows and columns (`Layout.Grid`, or `Layout.Grid.Lazy` when the column count follows from the available width), the vertical metrics of a line of text (`Layout.Line.Box`), and logical corners and alignments that depend on writing direction (`Layout.Corner`, `Layout.Alignment`, `Layout.Direction`). How items share the space of a run, filling it or leaving gaps between, around or evenly, is `Layout.Distribution`, with the gap choices alone in `Layout.Distribution.Space`; it names the choice and computes nothing. Measures come from geometry, physical directions from direction; when you need a physical corner rather than a leading/trailing one, convert to `Boundary.Corner` from boundary.
+Use this package to describe how content is arranged, as plain values that a renderer later measures and places: a one-axis run (Layout.Stack), wrapping lines (Layout.Flow), rows and columns (Layout.Grid, or Layout.Grid.Lazy when the column count follows from the available width), the vertical metrics of a line of text...
 
-## Laws
+Class: atom.
 
-- Apart from `Layout.Line.Box` and `Horizontal.Alignment.indent(of:in:direction:)`, nothing here computes a position or size. `Layout.Stack`, `Layout.Flow`, `Layout.Grid` and `Layout.Grid.Lazy` only carry policy and content; gaps and column specifications are not validated, so negative gaps are kept and survive coding.
-- `.horizontal` is `Axis<2>.primary` and `.vertical` is `Axis<2>.secondary`.
-- A uniform gap uses one magnitude for both gaps: in `Layout.Grid.Gaps` the row gap is its height and the column gap its width; in `Layout.Flow.Gaps` the item gap is its width and the line gap its height.
-- `map.content` copies the layout when `map` is taken: later mutation of the original does not reach the result. Every field except `content` is carried over unchanged, and an error thrown by the transform propagates as is, with no layout produced.
-- `Layout.Line.Box`: the leading is `max(0, (height − ascender − descender) / 2)` and is added to both the ascender and the descender, so ascent + descent equals `height` whenever the font fits. When it does not fit, the leading is clamped to zero, ascent and descent equal the ascender and descender, and their sum exceeds `height`; `height` is always kept as given.
-- `Horizontal.Alignment.indent(of:in:direction:)` is how far from the left of a measure a run of a width starts: left to right, 0 for `.leading`, (measure − width) / 2 for `.center` and measure − width for `.trailing`; right to left, `.leading` and `.trailing` change places. A run wider than the measure gives a negative indent; nothing is clamped.
-- Writing direction: `.leading` resolves to `.leftward` in `.leftToRight` and to `.rightward` in `.rightToLeft`; `.trailing` resolves the other way. `.top` resolves to `.upward`, `.bottom` to `.downward`. With the Boundary trait, `Boundary.Corner` follows the same resolution, so right-to-left swaps left and right and never top and bottom.
-- `opposite` is an involution on `Layout.Direction`, `Layout.Corner` and both alignment sides; `!corner` is `corner.opposite`. `adjacent(along: .horizontal)` flips only the horizontal side, `adjacent(along: .vertical)` only the vertical side.
-- `Layout.Stack`, `Layout.Flow`, `Layout.Grid` and `Layout.Grid.Lazy` (and their gaps) are `Codable` only when `Layout Standard Library Integration` is imported. They encode as keyed containers whose keys are the stored property names; decoding an encoded `Layout.Flow`, `Layout.Grid` or `Layout.Grid.Lazy` gives back an equal value.
-- `Layout.Distribution.allCases` lists `.fill`, then `.space(.between)`, `.space(.around)` and `.space(.evenly)`, each once. Its encoded form is the synthesized enum shape and is part of the persisted contract: `.fill` is `{"fill":{}}` and a gap choice is `{"space":{"_0":<space>}}`, where `<space>` is how that `Layout.Distribution.Space` encodes alone (`{"between":{}}` and so on). Decoding fails when the choice is absent, unknown or more than one, at either level.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/layout", branch: "main")`
+- `.product(name: "Layout", package: "layout")`
+- `.product(name: "Layout Standard Library Integration", package: "layout")`
+
+## Products
+
+- `Layout` (library)
+- `Layout Standard Library Integration` (library)
+
+## Traits
+
+- `Boundary`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Layout
+
+- `Direction.Horizontal.Alignment` (enum)
+- `Direction.Horizontal.Alignment.Side` (enum)
+- `Direction.Vertical.Alignment` (enum)
+- `Direction.Vertical.Alignment.Side` (enum)
+- `Direction.Vertical.Baseline` (enum)
+- `Layout` (enum)
+- `Layout.Alignment` (typealias)
+- `Layout.Corner` (typealias)
+- `Layout.Cross` (typealias)
+- `Layout.Direction` (typealias)
+- `Layout.Distribution` (typealias)
+- `Layout.Flow` (struct)
+- `Layout.Flow.Gaps` (struct)
+- `Layout.Flow.Line` (struct)
+- `Layout.Flow.Map` (struct)
+- `Layout.Grid` (struct)
+- `Layout.Grid.Gaps` (struct)
+- `Layout.Grid.Lazy` (struct)
+- `Layout.Grid.Lazy.Columns` (enum)
+- `Layout.Grid.Lazy.Map` (struct)
+- `Layout.Grid.Map` (struct)
+- `Layout.Height` (typealias)
+- `Layout.Line` (enum)
+- `Layout.Line.Box` (struct)
+- `Layout.Size` (typealias)
+- `Layout.Spacing` (typealias)
+- `Layout.Stack` (struct)
+- `Layout.Stack.Map` (struct)
+- `Layout.Width` (typealias)
