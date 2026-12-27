@@ -136,6 +136,21 @@ struct `Layout.Grid.Lazy Tests` {
         #expect(mapped.spacing.row == 10)
     }
 
+    @Test(arguments: [
+        (TestGrid<[Int]>.Lazy.Columns.count(2), TestGrid<[String]>.Lazy.Columns.count(2)),
+        (.fractions([1, 2, 1]), .fractions([1, 2, 1])),
+        (.autoFill(minWidth: 200), .autoFill(minWidth: 200)),
+        (.autoFit(minWidth: 150), .autoFit(minWidth: 150)),
+    ])
+    func `Mapping the content keeps the columns and the gaps`(
+        columns: TestGrid<[Int]>.Lazy.Columns,
+        kept: TestGrid<[String]>.Lazy.Columns
+    ) {
+        let grid = TestGrid<[Int]>.Lazy(columns: columns, spacing: .init(row: 10, column: 20), content: [1, 2, 3])
+        let mapped: TestGrid<[String]>.Lazy = grid.map.content { $0.map { String($0) } }
+        #expect(mapped == .init(columns: kept, spacing: .init(row: 10, column: 20), content: ["1", "2", "3"]))
+    }
+
     @Test
     func `Lazy grid is Equatable`() {
         let grid1 = TestGrid<[String]>.Lazy(
