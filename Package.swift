@@ -45,7 +45,7 @@ let package = Package(
         .target(
             name: "Layout",
             dependencies: [
-                .product(name: "Boundary", package: "boundary"),
+                .product(name: "Boundary", package: "boundary", condition: .when(traits: ["Boundary"])),
                 .product(name: "Axis", package: "axis"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Direction", package: "direction"),
@@ -68,7 +68,7 @@ let package = Package(
                 .target(name: "Layout"),
                 .target(name: "Layout Standard Library Integration"),
                 .product(name: "Axis", package: "axis"),
-                .product(name: "Boundary", package: "boundary"),
+                .product(name: "Boundary", package: "boundary", condition: .when(traits: ["Boundary"])),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Direction", package: "direction"),
                 .product(name: "Geometry", package: "geometry"),
