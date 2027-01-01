@@ -1,6 +1,7 @@
 import Axis
 import Foundation
 import Layout_Standard_Library_Integration
+import Standard_Library_Extensions_Test_Support
 import Tagged
 import Testing
 
@@ -104,7 +105,7 @@ struct `Layout.Stack Tests` {
 }
 
 extension `Layout.Stack Tests` {
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `Coding` {
         @Test
         func `A stack read back from its encoding is the stack`() throws {
